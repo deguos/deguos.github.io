@@ -1,0 +1,570 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-neutral: var(--degu-neutral);
+  --color-surface: var(--degu-surface);
+  --color-primary: var(--degu-primary);
+  --color-secondary: var(--degu-secondary);
+  --color-tertiary: var(--degu-tertiary);
+  --color-on-surface: var(--degu-on-surface);
+  --color-muted: var(--degu-muted);
+  --color-border: var(--degu-border);
+  --color-accent-soft: var(--degu-accent-soft);
+}
+
+@layer base {
+  :root {
+    --degu-neutral: #eef2f7;
+    --degu-surface: #ffffff;
+    --degu-surface-glass: rgba(255, 255, 255, 0.56);
+    --degu-primary: #18181b;
+    --degu-secondary: #f4f4f5;
+    --degu-tertiary: #e4e4e7;
+    --degu-on-surface: #0f1115;
+    --degu-muted: #4b5563;
+    --degu-border: #d5dce6;
+    --degu-accent-soft: #e6ebf2;
+  }
+
+  .dark {
+    --degu-neutral: #030b08;
+    --degu-surface: #081611;
+    --degu-surface-glass: rgba(8, 22, 16, 0.56);
+    --degu-primary: #10b981;
+    --degu-secondary: #022c22;
+    --degu-tertiary: #064e3b;
+    --degu-on-surface: #ecfdf5;
+    --degu-muted: #93dec0;
+    --degu-border: #174231;
+    --degu-accent-soft: #0e251c;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--degu-neutral);
+    color: var(--degu-on-surface);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+  }
+
+  html[lang="ar"] body {
+    font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+  }
+
+  html[lang="ur"] body {
+    font-family: 'Noto Sans Arabic', 'Noto Nastaliq Urdu', 'Inter', sans-serif;
+  }
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Behind-Glass Architectural Prism Matrix so Dynamic Blur & Refraction Are Visibly Tangibly Perceived */
+.refraction-backdrop-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.11) 1px, transparent 0),
+    linear-gradient(120deg, rgba(125, 211, 252, 0.18) 0%, rgba(167, 243, 208, 0.16) 48%, rgba(196, 181, 253, 0.14) 100%);
+  background-size: 28px 28px, 100% 100%;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 50%, transparent 100%);
+}
+
+.dark .refraction-backdrop-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(52, 211, 153, 0.18) 1px, transparent 0),
+    linear-gradient(120deg, rgba(16, 185, 129, 0.15) 0%, rgba(20, 184, 166, 0.10) 50%, rgba(6, 78, 59, 0.22) 100%);
+}
+
+/* Global Spatial Liquid Gel Background Canvas Across All Pages */
+.spatial-backdrop-root {
+  --bg-mouse-x: 50.0%;
+  --bg-mouse-y: 28.0%;
+  --bg-parallax-slow: 0px;
+  --bg-parallax-mid: 0px;
+  --bg-near-opacity: 0.78;
+  --bg-far-opacity: 0.62;
+  --bg-depth-scale: 1.000;
+}
+
+.spatial-canvas-mesh {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.065) 1px, transparent 0),
+    radial-gradient(1200px 680px at 15% 10%, rgba(186, 230, 253, 0.36), transparent 70%),
+    radial-gradient(1000px 640px at 88% 72%, rgba(167, 243, 208, 0.28), transparent 70%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.56) 0%, rgba(235, 242, 250, 0.42) 52%, rgba(226, 234, 245, 0.54) 100%);
+  background-size: 36px 36px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.dark .spatial-canvas-mesh {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(52, 211, 153, 0.095) 1px, transparent 0),
+    radial-gradient(1200px 680px at 14% 10%, rgba(16, 185, 129, 0.18), transparent 72%),
+    radial-gradient(1000px 640px at 88% 76%, rgba(20, 184, 166, 0.14), transparent 72%),
+    linear-gradient(155deg, rgba(3, 14, 10, 0.92) 0%, rgba(4, 17, 12, 0.86) 54%, rgba(2, 11, 8, 0.96) 100%);
+  background-size: 36px 36px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.spatial-orb-layer {
+  position: absolute;
+  inset: -12%;
+  will-change: transform, opacity;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spatial-prism-ribbon {
+  background: radial-gradient(
+    72% 65% at 50% 42%,
+    rgba(255, 255, 255, 0.54) 0%,
+    rgba(125, 211, 252, 0.24) 36%,
+    rgba(167, 243, 208, 0.18) 58%,
+    transparent 82%
+  );
+  transform: rotate(-7deg);
+}
+
+.dark .spatial-prism-ribbon {
+  background: radial-gradient(
+    72% 65% at 50% 42%,
+    rgba(52, 211, 153, 0.18) 0%,
+    rgba(45, 212, 191, 0.12) 42%,
+    rgba(16, 185, 129, 0.06) 64%,
+    transparent 84%
+  );
+}
+
+.spatial-prism-ribbon-secondary {
+  background: radial-gradient(
+    68% 60% at 58% 48%,
+    rgba(196, 181, 253, 0.24) 0%,
+    rgba(125, 211, 252, 0.16) 40%,
+    rgba(167, 243, 208, 0.12) 62%,
+    transparent 84%
+  );
+  transform: rotate(6deg);
+}
+
+.dark .spatial-prism-ribbon-secondary {
+  background: radial-gradient(
+    68% 60% at 58% 48%,
+    rgba(20, 184, 166, 0.14) 0%,
+    rgba(16, 185, 129, 0.10) 44%,
+    transparent 82%
+  );
+}
+
+.spatial-pointer-caustic {
+  background:
+    radial-gradient(
+      560px circle at var(--bg-mouse-x) var(--bg-mouse-y),
+      rgba(255, 255, 255, 0.48) 0%,
+      rgba(125, 211, 252, 0.22) 26%,
+      rgba(110, 231, 183, 0.12) 48%,
+      transparent 76%
+    );
+  transition: background 0.2s ease-out;
+}
+
+.dark .spatial-pointer-caustic {
+  background:
+    radial-gradient(
+      580px circle at var(--bg-mouse-x) var(--bg-mouse-y),
+      rgba(52, 211, 153, 0.16) 0%,
+      rgba(20, 184, 166, 0.10) 30%,
+      rgba(6, 78, 59, 0.06) 52%,
+      transparent 76%
+    );
+}
+
+.spatial-refraction-veil {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    transparent 24%,
+    transparent 78%,
+    rgba(226, 234, 245, 0.28) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.65),
+    inset 0 0 120px rgba(186, 230, 253, 0.12);
+}
+
+.dark .spatial-refraction-veil {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 185, 129, 0.06) 0%,
+    transparent 24%,
+    transparent 78%,
+    rgba(2, 11, 8, 0.34) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgba(52, 211, 153, 0.16),
+    inset 0 0 140px rgba(16, 185, 129, 0.08);
+}
+
+.spatial-footer-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(241, 245, 250, 0.72) 100%
+  );
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.86);
+}
+
+.dark .spatial-footer-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 24, 18, 0.62) 0%,
+    rgba(4, 13, 9, 0.80) 100%
+  );
+  box-shadow: inset 0 1px 0 0 rgba(52, 211, 153, 0.20);
+}
+
+/* Spatial Glass Panels (Navbar, Mega-menu, Dock, Modal) */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.64) 0%,
+    rgba(244, 248, 253, 0.44) 55%,
+    rgba(235, 242, 250, 0.56) 100%
+  );
+  backdrop-filter: blur(28px) saturate(200%) contrast(1.04);
+  -webkit-backdrop-filter: blur(28px) saturate(200%) contrast(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 0 rgba(148, 163, 184, 0.30),
+    0 20px 46px -18px rgba(15, 23, 42, 0.16);
+}
+
+.dark .glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 36, 27, 0.66) 0%,
+    rgba(7, 21, 15, 0.48) 55%,
+    rgba(10, 30, 22, 0.62) 100%
+  );
+  border-color: rgba(52, 211, 153, 0.24);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(167, 243, 208, 0.28),
+    inset 0 -1px 0 0 rgba(16, 185, 129, 0.12),
+    0 24px 52px -18px rgba(0, 0, 0, 0.72);
+}
+
+/* Spatial Liquid Gel Bento Card — Dynamic Depth Blur, Dual-Focal Optical Caustics & Chromatic Rim Refraction */
+.bento-card {
+  --gel-x: 24%;
+  --gel-y: 14%;
+  --gel-inv-x: 76%;
+  --gel-inv-y: 86%;
+  --gel-angle: 132deg;
+  --gel-tilt-x: 0deg;
+  --gel-tilt-y: 0deg;
+  position: relative;
+  isolation: isolate;
+  color: var(--degu-on-surface);
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.60) 0%,
+    rgba(241, 246, 253, 0.34) 48%,
+    rgba(232, 240, 249, 0.50) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(185%) contrast(1.03);
+  -webkit-backdrop-filter: blur(20px) saturate(185%) contrast(1.03);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 0 0 rgba(148, 163, 184, 0.28),
+    inset 0 0 36px rgba(255, 255, 255, 0.42),
+    0 20px 44px -22px rgba(15, 23, 42, 0.18),
+    0 4px 14px -4px rgba(15, 23, 42, 0.08);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    backdrop-filter 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    -webkit-backdrop-filter 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Prismatic Chromatic Perimeter Refraction Ring */
+.bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    var(--gel-angle),
+    rgba(255, 255, 255, 1) 0%,
+    rgba(56, 189, 248, 0.62) 20%,
+    rgba(52, 211, 153, 0.48) 42%,
+    rgba(167, 139, 250, 0.32) 62%,
+    rgba(255, 255, 255, 0.22) 80%,
+    rgba(255, 255, 255, 0.86) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.82;
+  transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dual-Focal Volumetric Liquid Refraction Lens & Counter-Caustic Bounce */
+.bento-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(
+      340px circle at var(--gel-x) var(--gel-y),
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(125, 211, 252, 0.32) 22%,
+      rgba(110, 231, 183, 0.18) 42%,
+      rgba(196, 181, 253, 0.10) 58%,
+      transparent 76%
+    ),
+    radial-gradient(
+      260px circle at var(--gel-inv-x) var(--gel-inv-y),
+      rgba(56, 189, 248, 0.18) 0%,
+      rgba(167, 243, 208, 0.12) 34%,
+      transparent 72%
+    ),
+    linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.44) 0%,
+      rgba(255, 255, 255, 0.08) 32%,
+      transparent 56%,
+      rgba(148, 163, 184, 0.08) 100%
+    );
+  opacity: 0.68;
+  transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-card:hover,
+.bento-card:focus-within {
+  transform: perspective(1200px) rotateX(var(--gel-tilt-x)) rotateY(var(--gel-tilt-y)) translateY(-6px) scale(1.01);
+  border-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(44px) saturate(235%) contrast(1.06) brightness(1.03);
+  -webkit-backdrop-filter: blur(44px) saturate(235%) contrast(1.06) brightness(1.03);
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 0 rgba(186, 230, 253, 0.65),
+    inset 0 0 46px rgba(255, 255, 255, 0.56),
+    0 32px 64px -20px rgba(15, 23, 42, 0.24),
+    0 10px 26px -8px rgba(56, 189, 248, 0.16);
+}
+
+.bento-card:hover::before,
+.bento-card:focus-within::before,
+.bento-card:hover::after,
+.bento-card:focus-within::after {
+  opacity: 1;
+}
+
+/* Dynamic Spatial Focus Shift on Neighboring Cards without Blurring Foreground Text */
+@media (hover: hover) {
+  .bento-grid-depth:has(.bento-card:hover) .bento-card:not(:hover) {
+    transform: scale(0.994);
+    opacity: 0.90;
+  }
+}
+
+/* Dark Theme: Sovereign Emerald Submerged Liquid Gel */
+.dark .bento-card {
+  background: linear-gradient(
+    148deg,
+    rgba(16, 46, 34, 0.60) 0%,
+    rgba(7, 23, 16, 0.40) 50%,
+    rgba(11, 36, 26, 0.56) 100%
+  );
+  border-color: rgba(52, 211, 153, 0.26);
+  backdrop-filter: blur(22px) saturate(195%) contrast(1.04);
+  -webkit-backdrop-filter: blur(22px) saturate(195%) contrast(1.04);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(167, 243, 208, 0.38),
+    inset 0 -1.5px 0 0 rgba(16, 185, 129, 0.18),
+    inset 0 0 38px rgba(16, 185, 129, 0.09),
+    0 24px 52px -18px rgba(0, 0, 0, 0.74),
+    0 0 28px -10px rgba(16, 185, 129, 0.22);
+}
+
+.dark .bento-card::before {
+  background: linear-gradient(
+    var(--gel-angle),
+    rgba(209, 250, 229, 0.78) 0%,
+    rgba(52, 211, 153, 0.62) 22%,
+    rgba(45, 212, 191, 0.48) 46%,
+    rgba(16, 185, 129, 0.18) 72%,
+    rgba(167, 243, 208, 0.48) 100%
+  );
+  opacity: 0.80;
+}
+
+.dark .bento-card::after {
+  background:
+    radial-gradient(
+      340px circle at var(--gel-x) var(--gel-y),
+      rgba(209, 250, 229, 0.28) 0%,
+      rgba(52, 211, 153, 0.18) 24%,
+      rgba(20, 184, 166, 0.12) 46%,
+      transparent 78%
+    ),
+    radial-gradient(
+      260px circle at var(--gel-inv-x) var(--gel-inv-y),
+      rgba(45, 212, 191, 0.14) 0%,
+      rgba(16, 185, 129, 0.08) 38%,
+      transparent 72%
+    ),
+    linear-gradient(
+      128deg,
+      rgba(167, 243, 208, 0.12) 0%,
+      rgba(16, 185, 129, 0.04) 38%,
+      transparent 65%,
+      rgba(6, 78, 59, 0.18) 100%
+    );
+  opacity: 0.74;
+}
+
+.dark .bento-card:hover,
+.dark .bento-card:focus-within {
+  border-color: rgba(52, 211, 153, 0.62);
+  backdrop-filter: blur(46px) saturate(240%) contrast(1.06) brightness(1.08);
+  -webkit-backdrop-filter: blur(46px) saturate(240%) contrast(1.06) brightness(1.08);
+  box-shadow:
+    inset 0 2px 0 0 rgba(209, 250, 229, 0.56),
+    inset 0 -1.5px 0 0 rgba(52, 211, 153, 0.34),
+    inset 0 0 50px rgba(16, 185, 129, 0.18),
+    0 32px 68px -18px rgba(0, 0, 0, 0.86),
+    0 0 42px -6px rgba(16, 185, 129, 0.34);
+}
+
+/* Flagship Edition Double-Refraction Surface */
+.bento-card-flagship {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.70) 0%,
+    rgba(237, 244, 252, 0.42) 48%,
+    rgba(224, 236, 248, 0.58) 100%
+  );
+  border-color: rgba(24, 24, 27, 0.24);
+}
+
+.dark .bento-card-flagship {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 56, 41, 0.68) 0%,
+    rgba(8, 29, 21, 0.48) 48%,
+    rgba(13, 46, 33, 0.64) 100%
+  );
+  border-color: rgba(16, 185, 129, 0.48);
+}
+
+/* Nested Recessed Liquid Gel Blocks inside Bento Cards */
+.gel-inset {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.54) 0%,
+    rgba(241, 245, 249, 0.32) 100%
+  );
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.70);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.90),
+    inset 0 1px 4px rgba(15, 23, 42, 0.05);
+}
+
+.dark .gel-inset {
+  background: linear-gradient(
+    160deg,
+    rgba(12, 36, 26, 0.56) 0%,
+    rgba(6, 20, 14, 0.42) 100%
+  );
+  border-color: rgba(52, 211, 153, 0.20);
+  box-shadow:
+    inset 0 1px 0 0 rgba(167, 243, 208, 0.20),
+    inset 0 2px 8px rgba(0, 0, 0, 0.32);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--degu-border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--degu-muted);
+}
+
+/* Right-to-left color transition & underline sweep for header and footer links */
+.rtl-hover-link {
+  position: relative;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rtl-hover-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  right: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--degu-primary);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rtl-hover-link:not(.bg-primary):not(.nav-active-green):hover {
+  color: var(--degu-primary);
+}
+.rtl-hover-link:not(.bg-primary):not(.nav-active-green):hover::after {
+  width: 100%;
+  left: 0;
+  right: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-card,
+  .bento-card::before,
+  .bento-card::after,
+  .spatial-orb-layer,
+  .spatial-pointer-caustic,
+  .rtl-hover-link,
+  .rtl-hover-link::after {
+    transition: none !important;
+  }
+
+  .bento-card:hover,
+  .bento-card:focus-within {
+    transform: none;
+  }
+
+  .bento-grid-depth:has(.bento-card:hover) .bento-card:not(:hover) {
+    transform: none;
+    filter: none;
+    opacity: 1;
+  }
+}
