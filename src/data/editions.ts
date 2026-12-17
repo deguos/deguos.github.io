@@ -119,16 +119,19 @@ export const EDITIONS: Edition[] = [
   },
   {
     id: 'organization',
-    name: 'DeguOS Organization',
-    tagline: 'Centralized Enterprise Fleet & Policy Enclaves',
+    name: 'DeguOS for Organization',
+    tagline: 'Your organization. Your OS',
     category: 'Enterprise & Core',
-    description: 'Enterprise-wide deployment suite featuring centralized fleet auditing, hardware-bound policy enclaves, and zero-trust directory federation across distributed teams.',
-    badge: 'Enterprise Fleet',
+    description: 'An Operating System built for those organizations that require control, consistency and confidence. With the Organization Edition you can have your Business, Public Sector or Government organization shape the OS to fit their needs around their identity, workflow’s and security etc. with the support behind you all the way.',
+    badge: 'Organization Mesh',
     highlights: [
-      'Centralized fleet auditing & remote zero-touch policy rollout',
-      'Hardware key provisioning with automated compliance attestations',
-      'Federated identity & encrypted multi-region workspace synchronization',
-      'Dedicated 24/7 engineering support from Islamabad & Karachi hubs'
+      'Security and compliance',
+      'Device management',
+      'Updates and stability',
+      'Data privacy',
+      'Productivity and integration',
+      'Deployment and scale',
+      'Dedicated 24/7 support'
     ],
     specs: {
       kernel: 'Khwarizm 7.2-degu-org-lts',

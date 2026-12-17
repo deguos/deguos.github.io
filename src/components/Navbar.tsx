@@ -562,7 +562,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {t.editions}
               </button>
               <button
-                onClick={() => { onScrollToSection('ecosystem'); setMobileMenuOpen(false); }}
+                onClick={() => { onNavigate('/resources/wiki'); setMobileMenuOpen(false); }}
                 className="block text-lg font-semibold py-2 border-b border-border/40 text-start w-full"
               >
                 {t.ecosystem}

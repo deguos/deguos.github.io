@@ -107,11 +107,10 @@ export const EditionsMatrix: React.FC<EditionsMatrixProps> = ({
                 )}
 
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full gel-inset text-primary">
+                  <div className="mb-4">
+                    <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full gel-inset text-primary inline-block">
                       {displayBadge}
                     </span>
-                    <span className="text-xs font-mono-code text-muted">{edition.size} {t.isoLabel}</span>
                   </div>
 
                   <button

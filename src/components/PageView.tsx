@@ -53,6 +53,45 @@ export const PageView: React.FC<PageViewProps> = ({
     setTimeout(() => setCopiedChecksum(false), 2000);
   };
 
+  const comingSoonEditions = ['server', 'lite', 'education', 'premium', 'ultra'];
+  const isComingSoon = page.matchedEditionId && comingSoonEditions.includes(page.matchedEditionId);
+
+  if (isComingSoon) {
+    return (
+      <div className="min-h-[80vh] pt-32 pb-20 px-4 max-w-3xl mx-auto flex flex-col items-center justify-center animate-fadeIn relative text-center">
+        <div className="absolute top-16 start-4">
+          <button
+            onClick={() => onNavigate('/')}
+            className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-full gel-inset hover:bg-border/60 transition-colors text-on-surface cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+            <span>{pagesT.backHome}</span>
+          </button>
+        </div>
+
+        <div className="bento-card rounded-3xl p-12 sm:p-16 space-y-6 w-full max-w-xl mx-auto relative overflow-hidden shadow-2xl">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full gel-inset text-primary text-xs font-bold uppercase tracking-wider">
+            {page.title}
+          </div>
+          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight">
+            Coming Soon
+          </h1>
+          <p className="text-muted text-base">
+            This edition is currently in active architecture and refinement. Check back soon for official ISO releases and release notes.
+          </p>
+          <div className="pt-4">
+            <button
+              onClick={() => onNavigate('/')}
+              className="px-8 py-3.5 rounded-full bg-primary text-secondary font-semibold text-sm shadow-lg hover:opacity-95 transition-all cursor-pointer"
+            >
+              {pagesT.backHome}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen pt-32 pb-20 px-4 max-w-5xl mx-auto animate-fadeIn relative">
       {/* Back Button */}
@@ -98,22 +137,7 @@ export const PageView: React.FC<PageViewProps> = ({
               <p>{pagesT.sovereignNote}</p>
             </div>
 
-            {matchedEdition && (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 bento-grid-depth">
-                <div className="p-4 rounded-2xl gel-inset font-mono-code text-xs">
-                  <span className="block text-[10px] uppercase font-bold text-primary mb-1">{editionSectionT.kernelLabel}</span>
-                  <span className="text-on-surface font-semibold">{matchedEdition.specs.kernel}</span>
-                </div>
-                <div className="p-4 rounded-2xl gel-inset font-mono-code text-xs">
-                  <span className="block text-[10px] uppercase font-bold text-primary mb-1">{editionSectionT.requirementsLabel}</span>
-                  <span className="text-on-surface font-semibold">{matchedEditionTr?.memoryMin || matchedEdition.specs.memoryMin}</span>
-                </div>
-                <div className="p-4 rounded-2xl gel-inset font-mono-code text-xs">
-                  <span className="block text-[10px] uppercase font-bold text-primary mb-1">{editionSectionT.isoLabel}</span>
-                  <span className="text-on-surface font-semibold">{matchedEdition.size} • {matchedEdition.specs.storageMin}</span>
-                </div>
-              </div>
-            )}
+
 
             {page.cleanPath === '/editions' && (
               <div className="pt-4 flex flex-wrap gap-2">
@@ -231,13 +255,6 @@ export const PageView: React.FC<PageViewProps> = ({
               >
                 <Download className="w-4 h-4" />
                 <span>{page.action}</span>
-              </button>
-
-              <button
-                onClick={() => onScrollToSection ? onScrollToSection('ecosystem') : onNavigate('/')}
-                className="flex items-center gap-2 gel-inset hover:bg-border/60 text-on-surface px-6 py-3.5 rounded-full text-sm font-semibold transition-all cursor-pointer"
-              >
-                <span>{pagesT.exploreEcosystem}</span>
               </button>
             </div>
           </div>

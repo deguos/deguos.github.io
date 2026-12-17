@@ -3,7 +3,7 @@ import { ThemeMode, Edition, Language } from './types';
 import { Navbar } from './components/Navbar';
 import { LiveDesktopStage } from './components/LiveDesktopStage';
 import { EditionsMatrix } from './components/EditionsMatrix';
-import { SovereignCloudSection } from './components/SovereignCloudSection';
+
 import { DownloadModal } from './components/DownloadModal';
 import { Footer } from './components/Footer';
 import { PageView } from './components/PageView';
@@ -133,7 +133,7 @@ export default function App() {
               selectedEditionId={selectedEditionId}
             />
 
-            <SovereignCloudSection language={language} />
+
           </>
         ) : (
           <PageView

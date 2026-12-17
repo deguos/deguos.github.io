@@ -72,7 +72,7 @@ test('getTranslatedPageDetails resolves Urdu and Arabic translations for routes'
 
   const enOrg = getTranslatedPageDetails('en', '/editions/organization');
   assert.equal(enOrg.matchedEditionId, 'organization');
-  assert.equal(enOrg.title, 'DeguOS Organization Edition');
+  assert.equal(enOrg.title, 'DeguOS for Organization');
   assert.equal(enOrg.category, 'Enterprise & Core');
 });
 

@@ -49,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onNavigate }) => {
           <h4 className="text-xs font-bold uppercase tracking-wider text-primary">{t.khwarizmTitle}</h4>
           <ul className="space-y-2 text-xs text-muted">
             <li><a href="https://khwarizmsystems.cc.cd" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors rtl-hover-link">{t.aboutUs}</a></li>
-            <li><button onClick={() => onNavigate('/')} className="hover:text-primary transition-colors text-start rtl-hover-link">{t.ecosystem}</button></li>
+            <li><button onClick={() => onNavigate('/resources/wiki')} className="hover:text-primary transition-colors text-start rtl-hover-link">{t.ecosystem}</button></li>
             <li><a href="https://khwarizmsystems.cc.cd" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors rtl-hover-link">{t.careers}</a></li>
             <li><a href="https://khwarizmsystems.cc.cd" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors rtl-hover-link">{t.newsroom}</a></li>
           </ul>
